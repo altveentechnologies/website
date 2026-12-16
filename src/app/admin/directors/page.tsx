@@ -8,7 +8,7 @@ import {
   getOtherInvestments,
   totalsAcrossOtherInvestments,
 } from "@/lib/other-investments";
-import { DIRECTOR_ENTRY_LABELS, DIRECTOR_LABELS } from "@/lib/types";
+import { DIRECTOR_ENTRY_LABELS, DIRECTOR_LABELS, isDirectorName } from "@/lib/types";
 import { formatDate } from "@/lib/utils";
 import { AdminShell } from "../admin-shell";
 import { markOtherInvestmentRepaid } from "../other-investment-actions";
@@ -31,41 +31,28 @@ export default async function AdminDirectorsPage() {
   return (
     <AdminShell
       title="Directors accounts"
-      description="Arafat and Khalid — and money borrowed from friends when you need extra for a job."
+      description="Track director withdrawals, investments, and money borrowed for jobs."
     >
-      <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-line bg-ink-850/60 p-5">
-          <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-mist">
-            Arafat took
-          </p>
-          <p className="mt-2 text-2xl font-bold text-cloud">
-            {formatMoney(totals.arfat_took, "INR")}
-          </p>
-        </div>
-        <div className="rounded-2xl border border-line bg-ink-850/60 p-5">
-          <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-mist">
-            Arafat invested
-          </p>
-          <p className="mt-2 text-2xl font-bold text-brand-400">
-            {formatMoney(totals.arfat_invested, "INR")}
-          </p>
-        </div>
-        <div className="rounded-2xl border border-line bg-ink-850/60 p-5">
-          <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-mist">
-            Khalid took
-          </p>
-          <p className="mt-2 text-2xl font-bold text-cloud">
-            {formatMoney(totals.khalid_took, "INR")}
-          </p>
-        </div>
-        <div className="rounded-2xl border border-line bg-ink-850/60 p-5">
-          <p className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-mist">
-            Khalid invested
-          </p>
-          <p className="mt-2 text-2xl font-bold text-brand-400">
-            {formatMoney(totals.khalid_invested, "INR")}
-          </p>
-        </div>
+      <div className="mb-8 grid gap-4 lg:grid-cols-3">
+        {Object.keys(DIRECTOR_LABELS).filter(isDirectorName).map((director) => (
+          <div key={director} className="rounded-2xl border border-line bg-ink-850/60 p-5">
+            <h2 className="font-semibold text-cloud">{DIRECTOR_LABELS[director]}</h2>
+            <dl className="mt-3 grid grid-cols-2 gap-4">
+              <div>
+                <dt className="text-xs text-mist">Took money</dt>
+                <dd className="mt-1 text-xl font-bold text-cloud">
+                  {formatMoney(totals[director].took, "INR")}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-mist">Invested money</dt>
+                <dd className="mt-1 text-xl font-bold text-brand-400">
+                  {formatMoney(totals[director].invested, "INR")}
+                </dd>
+              </div>
+            </dl>
+          </div>
+        ))}
       </div>
 
       <div className="grid gap-10 xl:grid-cols-[1fr_22rem]">
@@ -75,8 +62,7 @@ export default async function AdminDirectorsPage() {
           {entries.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-line bg-ink-850 p-10 text-center">
               <p className="text-sm text-mist">
-                No director records yet. Add when Arafat or Khalid takes money or invests
-                for a service.
+                No director records yet. Add a withdrawal or investment to get started.
               </p>
               <p className="mx-auto mt-3 max-w-md text-xs text-mist">
                 First run <code className="text-brand-400">supabase/directors.sql</code> in

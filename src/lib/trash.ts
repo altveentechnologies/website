@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
-import type { TrashItem, TrashKind } from "@/lib/types";
+import { DIRECTOR_LABELS, isDirectorName, type TrashItem, type TrashKind } from "@/lib/types";
 
 function label(kind: TrashKind, row: Record<string, unknown>): string {
   switch (kind) {
@@ -21,7 +21,7 @@ function label(kind: TrashKind, row: Record<string, unknown>): string {
     case "director_entry": {
       const director = String(row.director ?? "");
       const type = String(row.entry_type ?? "");
-      const name = director === "arfat" ? "Arafat" : director === "khalid" ? "Khalid" : director;
+      const name = isDirectorName(director) ? DIRECTOR_LABELS[director] : director;
       const typeLabel = type === "invested" ? "invested" : "took";
       return `${name} — ${typeLabel}`;
     }

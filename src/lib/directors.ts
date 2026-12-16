@@ -1,7 +1,7 @@
 import "server-only";
 
 import { createAdminClient } from "@/lib/supabase/admin";
-import type { DirectorEntry, DirectorName, DirectorSaleOption } from "@/lib/types";
+import { isDirectorName, type DirectorEntry, type DirectorName, type DirectorSaleOption } from "@/lib/types";
 
 const ENTRY_COLUMNS =
   "id, director, entry_type, amount, transaction_date, project_id, notes, created_at, updated_at";
@@ -24,12 +24,13 @@ function saleLabel(
 function mapEntry(
   row: Record<string, unknown>,
   salesById: Map<string, { client_name: string; item_name: string }>,
-): DirectorEntry {
+): DirectorEntry | null {
+  if (!isDirectorName(row.director)) return null;
   const project_id = row.project_id ? String(row.project_id) : null;
 
   return {
     id: String(row.id),
-    director: row.director === "khalid" ? "khalid" : "arfat",
+    director: row.director,
     entry_type: row.entry_type === "invested" ? "invested" : "took",
     amount: toNumber(row.amount),
     transaction_date: String(row.transaction_date),
@@ -78,7 +79,7 @@ export async function getDirectorEntries(): Promise<DirectorEntry[]> {
     return [];
   }
 
-  return (data ?? []).map((row) => mapEntry(row, salesById));
+  return (data ?? []).map((row) => mapEntry(row, salesById)).filter((entry) => entry !== null);
 }
 
 export async function getDirectorSaleOptions(): Promise<DirectorSaleOption[]> {
@@ -103,23 +104,17 @@ export async function getDirectorSaleOptions(): Promise<DirectorSaleOption[]> {
 }
 
 export function totalsAcrossDirectors(entries: DirectorEntry[]) {
-  return entries.reduce(
-    (acc, entry) => {
-      const key = entry.director;
-      if (entry.entry_type === "took") {
-        acc[`${key}_took`] += entry.amount;
-      } else {
-        acc[`${key}_invested`] += entry.amount;
-      }
-      return acc;
-    },
-    {
-      arfat_took: 0,
-      arfat_invested: 0,
-      khalid_took: 0,
-      khalid_invested: 0,
-    },
-  );
+  const totals: Record<DirectorName, { took: number; invested: number }> = {
+    arfat: { took: 0, invested: 0 },
+    khalid: { took: 0, invested: 0 },
+    bilal: { took: 0, invested: 0 },
+  };
+
+  for (const entry of entries) {
+    totals[entry.director][entry.entry_type] += entry.amount;
+  }
+
+  return totals;
 }
 
 export function entriesForDirector(entries: DirectorEntry[], director: DirectorName) {

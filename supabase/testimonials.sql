@@ -44,26 +44,20 @@ values
   (
     'Indian Spices and Groceries',
     'Altveen feels like an extension of our team. They handle our e-commerce, website, and marketing under one roof, so we never worry about coordination.',
-    'San Francisco, USA · E-commerce store & marketing',
+    'San Francisco, USA · Shopify e-commerce store & marketing',
     4.9, true, true, true, 1
   ),
   (
     'Lotus Cuisine of India',
     'From menu updates to online campaigns, they move fast and keep us informed. Our online orders and reservations have grown steadily.',
-    'San Rafael, USA · Restaurant & digital growth',
+    'San Rafael, USA · Webflow store · Restaurant & digital growth',
     5.0, true, true, true, 2
   ),
   (
     'Lotus Markets',
     'They rebuilt our Shopify presence and now manage performance ads. We see clear reports every week and know exactly what is working.',
-    'San Rafael, USA · Shopify store & ads',
+    'San Rafael, USA · Webflow store, ads & marketing',
     4.8, true, true, true, 3
-  ),
-  (
-    'Lotus Corner Market',
-    'A dependable partner for both tech and marketing. They keep our storefront fast, stable, and always aligned with our campaigns.',
-    'San Francisco, USA · Store management & marketing',
-    5.0, true, true, true, 4
   ),
   (
     'Hotel Sea View',
@@ -74,7 +68,7 @@ values
   (
     'Atfaal Innovations',
     'They understand startups. From branding to web to campaigns, everything is data-driven and focused on helping us grow.',
-    'Srinagar, J&K · Product site & growth support',
+    'Srinagar, J&K · WordPress website, product site & growth support',
     4.9, true, true, true, 6
   )
 on conflict (client_name) do nothing;

@@ -1,9 +1,9 @@
--- Director accounts (Arafat / Khalid) — money took & invested with dates.
+-- Director accounts — withdrawals and investments with dates.
 -- Run once in Supabase → SQL Editor. Safe to re-run.
 
 create table if not exists public.finance_director_entries (
   id               uuid primary key default gen_random_uuid(),
-  director         text not null check (director in ('arfat', 'khalid')),
+  director         text not null check (director in ('arfat', 'khalid', 'bilal')),
   entry_type       text not null check (entry_type in ('took', 'invested')),
   amount           numeric(14, 2) not null check (amount > 0),
   transaction_date date not null default current_date,

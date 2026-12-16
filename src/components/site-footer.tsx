@@ -24,7 +24,7 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-line bg-ink-850">
       <div className="container-page py-16">
-        <div className="grid gap-12 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+        <div className="grid gap-12 lg:grid-cols-[2fr_1fr_1fr_minmax(min-content,1fr)]">
           {/* Brand */}
           <div>
             <Link href="/" className="inline-flex items-center gap-2.5">
@@ -117,14 +117,16 @@ export function SiteFooter() {
                   </a>
                 </li>
               ))}
-              <li>
-                <a
-                  href={`mailto:${SITE.email}`}
-                  className="break-all text-mist transition-colors hover:text-brand-400"
-                >
-                  {SITE.email}
-                </a>
-              </li>
+              {[SITE.email, SITE.alternateEmail].map((email) => (
+                <li key={email}>
+                  <a
+                    href={`mailto:${email}`}
+                    className="whitespace-nowrap text-mist transition-colors hover:text-brand-400"
+                  >
+                    {email}
+                  </a>
+                </li>
+              ))}
               <li className="text-mist">{SITE.address}</li>
             </ul>
           </div>

@@ -55,13 +55,16 @@ export default function ContactPage() {
                 <dt className="font-mono text-xs uppercase tracking-[0.18em] text-mist">
                   Email
                 </dt>
-                <dd className="mt-2">
-                  <a
-                    href={`mailto:${SITE.email}`}
-                    className="break-all text-cloud transition-colors hover:text-brand-400"
-                  >
-                    {SITE.email}
-                  </a>
+                <dd className="mt-2 space-y-1">
+                  {[SITE.email, SITE.alternateEmail].map((email) => (
+                    <a
+                      key={email}
+                      href={`mailto:${email}`}
+                      className="block break-all text-cloud transition-colors hover:text-brand-400"
+                    >
+                      {email}
+                    </a>
+                  ))}
                 </dd>
               </div>
 

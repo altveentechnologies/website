@@ -13,10 +13,11 @@ export const SITE = {
     "We help businesses thrive with custom software solutions and data-driven digital marketing. From web apps, Shopify / WordPress / Webflow sites, and online stores to brand campaigns and design, we deliver results that matter.",
   shortDescription:
     "Kashmir's trusted software development and digital marketing agency, working with clients across the globe, from San Francisco and San Rafael in the USA to businesses across India.",
-  email: "altveentechnologies@gmail.com",
-  phones: ["+91 77808 63457", "+91 78896 29640"],
+  email: "contact@altveentechnologies.com",
+  alternateEmail: "altveentechnologies@gmail.com",
+  phones: ["+91 77808 63457", "+91 78896 29640", "+91 70515 11617"],
   whatsapp: "917780863457",
-  address: "Srinagar, Jammu & Kashmir",
+  address: "Alsafa colony Sopore, Baramulla, 193201",
   social: {
     facebook: "https://facebook.com/",
     instagram: "https://instagram.com/",
@@ -285,6 +286,7 @@ export type TeamMember = {
   bio: string;
   /** Replace with `/images/team/their-name.jpg` when photos are ready. */
   image: string;
+  imageAlt?: string;
   linkedin?: string;
 };
 
@@ -303,11 +305,19 @@ export const TEAM_MEMBERS: TeamMember[] = [
     image: "/images/team/khalid-jan.jpeg",
   },
   {
+    name: "Bilal Ahmed",
+    role: "Director",
+    department: "Leadership",
+    bio: "Helps guide the direction of Altveen Technologies.",
+    image: "/images/team/bilal-ahmed.jpeg",
+  },
+  {
     name: "Sheikh Arafat",
     role: "Leadership & Direction",
     department: "Leadership",
     bio: "Guides company strategy, client partnerships, and the direction behind every Altveen project.",
-    image: TEAM_PHOTO_PLACEHOLDER,
+    image: "/images/team/arafat-placeholder.jpeg",
+    imageAlt: "",
   },
   {
     name: "Khalid Jan",
@@ -356,14 +366,23 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: "Design & Branding",
     department: "Design",
     bio: "Shapes brand direction, visual identity, and design standards across client projects and Altveen itself.",
-    image: TEAM_PHOTO_PLACEHOLDER,
+    image: "/images/team/arafat-placeholder.jpeg",
+    imageAlt: "",
   },
   {
     name: "Sheikh Arafat",
     role: "Digital Marketing",
     department: "Marketing",
     bio: "Leads growth strategy, campaigns, and marketing direction for client brands and Altveen itself.",
-    image: TEAM_PHOTO_PLACEHOLDER,
+    image: "/images/team/arafat-placeholder.jpeg",
+    imageAlt: "",
+  },
+  {
+    name: "Bilal Ahmed",
+    role: "Digital Marketing",
+    department: "Marketing",
+    bio: "Supports Altveen’s digital marketing work.",
+    image: "/images/team/bilal-ahmed.jpeg",
   },
   {
     name: "Suhail Mohammed",

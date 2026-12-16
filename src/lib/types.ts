@@ -132,14 +132,19 @@ export const FINANCE_SALE_TYPE_LABELS: Record<FinanceSaleType, string> = {
   equipment: "Equipment",
 };
 
-export type DirectorName = "arfat" | "khalid";
-
 export type DirectorEntryType = "took" | "invested";
 
-export const DIRECTOR_LABELS: Record<DirectorName, string> = {
+export const DIRECTOR_LABELS = {
   arfat: "Arafat",
   khalid: "Khalid",
+  bilal: "Bilal",
 };
+
+export type DirectorName = keyof typeof DIRECTOR_LABELS;
+
+export function isDirectorName(value: unknown): value is DirectorName {
+  return typeof value === "string" && Object.hasOwn(DIRECTOR_LABELS, value);
+}
 
 export const DIRECTOR_ENTRY_LABELS: Record<DirectorEntryType, string> = {
   took: "Took money",

@@ -266,16 +266,6 @@ const CLIENTS = [
     sort_order: 3,
   },
   {
-    name: "Lotus Corner Market",
-    sector: "San Francisco, USA",
-    image_url: "/images/lotuscornermarket.jpg",
-    description:
-      "E-commerce store, store management and digital marketing support.",
-    url: "https://lotuscornermarket.com",
-    region: "international",
-    sort_order: 4,
-  },
-  {
     name: "Hotel Sea View",
     sector: "Srinagar, J&K",
     image_url: "/images/hotelseaview.jpg",
@@ -356,7 +346,7 @@ const TESTIMONIALS = [
     rating: 4.9,
     quote:
       "Altveen feels like an extension of our team. They handle our e-commerce, website, and marketing under one roof, so we never worry about coordination.",
-    detail: "San Francisco, USA · E-commerce store & marketing",
+    detail: "San Francisco, USA · Shopify e-commerce store & marketing",
     sort_order: 1,
   },
   {
@@ -364,7 +354,7 @@ const TESTIMONIALS = [
     rating: 5.0,
     quote:
       "From menu updates to online campaigns, they move fast and keep us informed. Our online orders and reservations have grown steadily.",
-    detail: "San Rafael, USA · Restaurant & digital growth",
+    detail: "San Rafael, USA · Webflow store · Restaurant & digital growth",
     sort_order: 2,
   },
   {
@@ -372,16 +362,8 @@ const TESTIMONIALS = [
     rating: 4.8,
     quote:
       "They rebuilt our Shopify presence and now manage performance ads. We see clear reports every week and know exactly what is working.",
-    detail: "San Rafael, USA · Shopify store & ads",
+    detail: "San Rafael, USA · Webflow store, ads & marketing",
     sort_order: 3,
-  },
-  {
-    client_name: "Lotus Corner Market",
-    rating: 5.0,
-    quote:
-      "A dependable partner for both tech and marketing. They keep our storefront fast, stable, and always aligned with our campaigns.",
-    detail: "San Francisco, USA · Store management & marketing",
-    sort_order: 4,
   },
   {
     client_name: "Hotel Sea View",
@@ -396,7 +378,7 @@ const TESTIMONIALS = [
     rating: 4.9,
     quote:
       "They understand startups. From branding to web to campaigns, everything is data-driven and focused on helping us grow.",
-    detail: "Srinagar, J&K · Product site & growth support",
+    detail: "Srinagar, J&K · WordPress website, product site & growth support",
     sort_order: 6,
   },
 ].map((item) => ({

@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
-import type { DirectorEntryType, DirectorName, FormState } from "@/lib/types";
+import { isDirectorName, type DirectorEntryType, type FormState } from "@/lib/types";
 
 async function requireAdmin() {
   const supabase = await createClient();
@@ -42,9 +42,7 @@ export async function saveDirectorEntry(
     return { status: "error", message: "Supabase secret key is missing." };
   }
 
-  const directorRaw = String(formData.get("director") ?? "").trim();
-  const director: DirectorName | "" =
-    directorRaw === "arfat" || directorRaw === "khalid" ? directorRaw : "";
+  const director = String(formData.get("director") ?? "").trim();
   const entry_type = (formData.get("entry_type") === "invested"
     ? "invested"
     : "took") satisfies DirectorEntryType;
@@ -54,7 +52,7 @@ export async function saveDirectorEntry(
   const notes = String(formData.get("notes") ?? "").trim();
 
   const errors: Record<string, string> = {};
-  if (!director) errors.director = "Pick Arafat or Khalid.";
+  if (!isDirectorName(director)) errors.director = "Pick a director.";
   if (amount <= 0) errors.amount = "Enter a valid amount.";
   if (!transaction_date) errors.transaction_date = "Pick a date.";
   if (entry_type === "invested" && !project_id) {
