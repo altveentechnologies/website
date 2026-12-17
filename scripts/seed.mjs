@@ -266,6 +266,16 @@ const CLIENTS = [
     sort_order: 3,
   },
   {
+    name: "Cafe Leila",
+    sector: "San Pablo, USA",
+    image_url: "/images/cafe-leila.webp",
+    description:
+      "SEO and online presence management to help attract more customers and grow sales.",
+    url: "https://cafeleila.com/",
+    region: "international",
+    sort_order: 4,
+  },
+  {
     name: "Hotel Sea View",
     sector: "Srinagar, J&K",
     image_url: "/images/hotelseaview.jpg",
@@ -283,7 +293,7 @@ const CLIENTS = [
       "Website design and digital marketing support for Atfaal Innovations.",
     url: "https://atfaal.co.in",
     region: "local",
-    sort_order: 6,
+    sort_order: 8,
   },
   {
     name: "GENE-INDIA Foundation",
@@ -303,7 +313,7 @@ const CLIENTS = [
       "Research lab website for Dr. Tanzila Mukhtar's neurobiology lab.",
     url: "https://mukhtarneurolab.org",
     region: "local",
-    sort_order: 8,
+    sort_order: 6,
   },
 ].map((client) => ({ ...client, in_marquee: true }));
 
@@ -371,7 +381,7 @@ const TESTIMONIALS = [
     quote:
       "For our hotel, Altveen delivered a clean, fast website and ongoing digital marketing that keeps us visible in a competitive market.",
     detail: "Srinagar, J&K · Website & digital marketing",
-    sort_order: 5,
+    sort_order: 8,
   },
   {
     client_name: "Atfaal Innovations",

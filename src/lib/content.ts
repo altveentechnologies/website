@@ -19,9 +19,9 @@ export const SITE = {
   whatsapp: "917780863457",
   address: "Alsafa colony Sopore, Baramulla, 193201",
   social: {
-    facebook: "https://facebook.com/",
-    instagram: "https://instagram.com/",
-    linkedin: "https://linkedin.com/",
+    facebook: "https://www.facebook.com/altveentechnologies/",
+    instagram: "https://www.instagram.com/altveentechnologies/",
+    linkedin: "https://www.linkedin.com/company/altveen-technologies/",
   },
 } as const;
 

@@ -63,7 +63,7 @@ values
     'Hotel Sea View',
     'For our hotel, Altveen delivered a clean, fast website and ongoing digital marketing that keeps us visible in a competitive market.',
     'Srinagar, J&K · Website & digital marketing',
-    5.0, true, true, true, 5
+    5.0, true, true, true, 8
   ),
   (
     'Atfaal Innovations',

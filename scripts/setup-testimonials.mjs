@@ -92,7 +92,7 @@ const TESTIMONIALS = [
     quote:
       "For our hotel, Altveen delivered a clean, fast website and ongoing digital marketing that keeps us visible in a competitive market.",
     detail: "Srinagar, J&K · Website & digital marketing",
-    sort_order: 5,
+    sort_order: 8,
   },
   {
     client_name: "Atfaal Innovations",
