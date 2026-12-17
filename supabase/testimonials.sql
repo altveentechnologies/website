@@ -70,5 +70,11 @@ values
     'They understand startups. From branding to web to campaigns, everything is data-driven and focused on helping us grow.',
     'Srinagar, J&K · WordPress website, product site & growth support',
     4.9, true, true, true, 6
+  ),
+  (
+    'Cafe Leila',
+    'The Altveen team has been easy to work with. They’ve helped us focus on SEO updates that make it easier for customers to find Cafe Leila online and support our goal of boosting sales.',
+    'San Pablo, USA · SEO & online presence',
+    5.0, true, true, true, 9
   )
 on conflict (client_name) do nothing;

@@ -102,6 +102,14 @@ const TESTIMONIALS = [
     detail: "Srinagar, J&K · WordPress website, product site & growth support",
     sort_order: 6,
   },
+  {
+    client_name: "Cafe Leila",
+    rating: 5.0,
+    quote:
+      "The Altveen team has been easy to work with. They’ve helped us focus on SEO updates that make it easier for customers to find Cafe Leila online and support our goal of boosting sales.",
+    detail: "San Pablo, USA · SEO & online presence",
+    sort_order: 9,
+  },
 ].map((item) => ({
   ...item,
   published: true,
